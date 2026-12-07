@@ -8,12 +8,12 @@ import type { DirEntry } from "@tauri-apps/plugin-fs";
 
 async function grabBaseFolders(){
   const CGCookieDir = (await readDir('CGCookie', { baseDir: BaseDirectory.Document }));
-  console.log(filterDirs(CGCookieDir));
-  
+  const dir = (filterDirs(CGCookieDir));
+  return dir;
 }
 
 function filterDirs(dirArray: DirEntry[]){
-  return dirArray.filter((item) => Number.isInteger(parseInt(item.name.slice(0, 2))))
+  return dirArray.filter((item) => Number.isInteger(parseInt(item.name.slice(0, 2))) && item.isDirectory)
 }
 
 function App() {
@@ -24,9 +24,14 @@ function App() {
   //   // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
   //   setGreetMsg(await invoke("greet", { name }));
   // }
-  
-  useEffect(() => {
-    grabBaseFolders()
+  const [directory, setDirectory] = useState<DirEntry[]>([])
+    useEffect(() => {
+      async function loadDirectories() {
+      const Dir = await grabBaseFolders();
+      setDirectory(Dir);
+    }
+
+    loadDirectories();
   })
 
   return (
@@ -35,7 +40,9 @@ function App() {
 
         <div className="grid-wrapper-main">
           <section><h1>MyCourses</h1>
-            DISABLED FOR NOW
+            {
+              directory.map((item) => (<div key={item.name}>{item.name}</div>))
+            }
             {/* <SingleCourse title="Example1" lessonCount={28}></SingleCourse>
             <SingleCourse title="Example2" lessonCount={21}></SingleCourse>
             <SingleCourse title="Example3" lessonCount={34}></SingleCourse> */}
