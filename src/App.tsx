@@ -1,20 +1,9 @@
 import { useState, useEffect } from "react";
-import reactLogo from "./assets/react.svg";
 import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
-import SingleCourse from "./components/CourseLegacy";
 import { exists, readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
 import type { DirEntry } from "@tauri-apps/plugin-fs";
-
-async function grabBaseFolders(){
-  const CGCookieDir = (await readDir('CGCookie', { baseDir: BaseDirectory.Document }));
-  const dir = (filterDirs(CGCookieDir));
-  return dir;
-}
-
-function filterDirs(dirArray: DirEntry[]){
-  return dirArray.filter((item) => Number.isInteger(parseInt(item.name.slice(0, 2))) && item.isDirectory)
-}
+import grabBaseFolders from "./services/filesystem.ts";
 
 function App() {
   // const [greetMsg, setGreetMsg] = useState("");
