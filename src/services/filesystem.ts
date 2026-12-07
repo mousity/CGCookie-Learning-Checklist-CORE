@@ -1,9 +1,11 @@
 import { exists, readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
 import type { DirEntry } from "@tauri-apps/plugin-fs";
 
+const basePath = 'CGCookie';
+
 // Grabs contents of a folder named "CGCookie" in user Documents
 async function grabBaseFolders(){
-  const CGCookieDir = (await readDir('CGCookie', { baseDir: BaseDirectory.Document }));
+  const CGCookieDir = (await readDir(basePath, { baseDir: BaseDirectory.Document }));
   const dir = (filterDirs(CGCookieDir));
   return dir;
 }
@@ -13,4 +15,37 @@ function filterDirs(dirArray: DirEntry[]){
   return dirArray.filter((item) => Number.isInteger(parseInt(item.name.slice(0, 2))) && item.isDirectory)
 }
 
-export default grabBaseFolders
+// Returns all coruse videos
+async function getCourseVideos(courseName: string) {
+  return scanVideos(`${basePath}/${courseName}`);
+}
+
+// Scans for videos for specified course
+async function scanVideos(path: string): Promise<string[]> {
+  const entries = await readDir(path, {
+    baseDir: BaseDirectory.Document
+  });
+
+  const videos: string[] = [];
+
+  for (const item of entries) {
+    const itemPath = `${path}/${item.name}`;
+
+    if (item.isSymlink) continue;
+    if (item.name === "__MACOSX") continue;
+    if (item.name.startsWith("._")) continue;
+
+    if (item.isDirectory) {
+      const nestedVideos = await scanVideos(itemPath);
+      videos.push(...nestedVideos);
+    } else if (item.isFile) {
+      if (/\.(mov|mp4|mkv|avi|webm)$/i.test(item.name)) {
+        videos.push(itemPath);
+      }
+    }
+  }
+
+  return videos;
+}
+
+export { grabBaseFolders, getCourseVideos}
