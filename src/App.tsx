@@ -41,7 +41,7 @@ function App() {
         <div className="grid-wrapper-main">
           <section><h1>MyCourses</h1>
             {
-              directory.map((item) => (<div key={item.name}>{item.name}</div>))
+              directory.map((item) => (<div key={item.name} className="TopLessons">{item.name}</div>))
             }
             {/* <SingleCourse title="Example1" lessonCount={28}></SingleCourse>
             <SingleCourse title="Example2" lessonCount={21}></SingleCourse>
