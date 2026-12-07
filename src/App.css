@@ -48,6 +48,11 @@ li {
   margin: 0;        /* Ensures no extra spacing per item */
 }
 
+.TopLesson{
+  background-color: green;
+  border: 1px solid red;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color: #f6f6f6;

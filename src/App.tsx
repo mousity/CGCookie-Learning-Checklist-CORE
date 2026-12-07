@@ -25,6 +25,8 @@ function App() {
   //   setGreetMsg(await invoke("greet", { name }));
   // }
   const [directory, setDirectory] = useState<DirEntry[]>([])
+  const [selectedCourse, setSelectedCourse] = useState("");
+
     useEffect(() => {
       async function loadDirectories() {
       const Dir = await grabBaseFolders();
@@ -34,6 +36,7 @@ function App() {
     loadDirectories();
   })
 
+
   return (
     <main className="container">
       <h1>CG-Cookie Course Tracker</h1>
@@ -41,14 +44,21 @@ function App() {
         <div className="grid-wrapper-main">
           <section><h1>MyCourses</h1>
             {
-              directory.map((item) => (<div key={item.name} className="TopLessons">{item.name}</div>))
+              directory.map((item) => (<div key={item.name} className="TopLesson" onClick={() => setSelectedCourse(item.name)}>{item.name}</div>))
             }
             {/* <SingleCourse title="Example1" lessonCount={28}></SingleCourse>
             <SingleCourse title="Example2" lessonCount={21}></SingleCourse>
             <SingleCourse title="Example3" lessonCount={34}></SingleCourse> */}
           </section>
-              
-          <section>Lesson Details</section>
+          {/* Renders only after a course is selected */}
+
+          <section><h1>Lesson Details</h1>
+          {selectedCourse && (
+      <p>Selected course: <strong>{selectedCourse}</strong></p>
+    )}
+          </section>
+
+          
         </div>
     </main>
   );
