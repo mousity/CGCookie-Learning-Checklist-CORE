@@ -48,4 +48,11 @@ async function scanVideos(path: string): Promise<string[]> {
   return videos;
 }
 
+function parseVideoPath(videoPath: string){
+    let chapAndLesson = { chapter: 0, lesson: 0};
+    let parsedPath = videoPath.split("/").pop()?.split("_")?.[1];
+    chapAndLesson.chapter = Number(parsedPath?.slice(1,3));
+    chapAndLesson.lesson = Number(parsedPath?.slice(4, 6));
+}
+
 export { grabBaseFolders, getCourseVideos}
