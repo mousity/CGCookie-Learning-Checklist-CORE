@@ -23,7 +23,8 @@ function filterDirs(dirArray: DirEntry[]){
 
 // Returns all coruse videos
 async function getCourseVideos(courseName: string) {
-  return scanVideos(`${basePath}/${courseName}`);
+  let videoList = await scanVideos(`${basePath}/${courseName}`);
+  return parseAllVideos(videoList);
 }
 
 // Scans for videos for specified course
@@ -73,5 +74,9 @@ function parseAllVideos(videos: string[]){
     videos.forEach((video) => {videoList.push(parseVideoPath(video))})
     return videoList;
 } 
+
+function getChapterVideos(videoDetails: VideoDetails[], chapterNumber: number){
+    return videoDetails.filter((item) => item.chapter === chapterNumber)
+}
 
 export { grabBaseFolders, getCourseVideos}
