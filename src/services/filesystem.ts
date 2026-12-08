@@ -3,6 +3,12 @@ import type { DirEntry } from "@tauri-apps/plugin-fs";
 
 const basePath = 'CGCookie';
 
+interface VideoDetails{
+    videoPath: string;
+    title: string;
+    chapter: number;
+    lesson: number;
+}
 // Grabs contents of a folder named "CGCookie" in user Documents
 async function grabBaseFolders(){
   const CGCookieDir = (await readDir(basePath, { baseDir: BaseDirectory.Document }));
@@ -48,16 +54,24 @@ async function scanVideos(path: string): Promise<string[]> {
   return videos;
 }
 
+// Parses a video path to get full title, chapters, lessons, etc
 function parseVideoPath(videoPath: string){
-    let videoDetails = { title:"", chapter: 0, lesson: 0};
+    let videoDetails = { videoPath: "", title:"", chapter: 0, lesson: 0 };
     let parsedPath = videoPath.split("/").pop()?.split("_");
     videoDetails.chapter = Number(parsedPath?.[1]?.slice(1,3));
     videoDetails.lesson = Number(parsedPath?.[1]?.slice(4, 6));
+    videoDetails.videoPath = videoPath;
     let title = parsedPath?.[2] ?? "";
     const lastDot = title.lastIndexOf(".");
     videoDetails.title = title.slice(0, lastDot);
 
     return videoDetails
 }
+
+function parseAllVideos(videos: string[]){
+    let videoList: Array<VideoDetails> = []
+    videos.forEach((video) => {videoList.push(parseVideoPath(video))})
+    return videoList;
+} 
 
 export { grabBaseFolders, getCourseVideos}
