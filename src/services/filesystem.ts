@@ -69,14 +69,22 @@ function parseVideoPath(videoPath: string){
     return videoDetails
 }
 
+// returns array of parsed video objects
 function parseAllVideos(videos: string[]){
     let videoList: Array<VideoDetails> = []
     videos.forEach((video) => {videoList.push(parseVideoPath(video))})
     return videoList;
 } 
 
+// Gets videos per chapter
 function getChapterVideos(videoDetails: VideoDetails[], chapterNumber: number){
     return videoDetails.filter((item) => item.chapter === chapterNumber)
+}
+
+function getChapterNumbers(videoDetails: VideoDetails[]){
+    let chapters = new Set<number>();
+    videoDetails.forEach(element => { chapters.add(element.chapter) });
+    return [...chapters].sort((a, b) => a - b)
 }
 
 export { grabBaseFolders, getCourseVideos}
