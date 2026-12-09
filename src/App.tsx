@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 import { exists, readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
 import type { DirEntry } from "@tauri-apps/plugin-fs";
-import { grabBaseFolders, getCourseVideos } from "./services/filesystem.ts";
+import { grabBaseFolders, getCourseVideos, VideoDetails, getChapterNumbers, getChapterVideos } from "./services/filesystem.ts";
 
 function App() {
   // const [greetMsg, setGreetMsg] = useState("");
@@ -15,6 +15,7 @@ function App() {
   // }
   const [directory, setDirectory] = useState<DirEntry[]>([])
   const [selectedCourse, setSelectedCourse] = useState("");
+  const [courseVideos, setCourseVideos] = useState<VideoDetails[]>([])
 
   // First useEffect to mount initial directories
   useEffect(() => {
@@ -26,11 +27,11 @@ function App() {
     loadDirectories();
   }, []);
 
-  // Second to change whenever new course is selected
+  // Second to change whenever new course is selected (type VideoDetails)
   useEffect(() => {
     async function loadCourse() {
       const courseDir = await getCourseVideos(selectedCourse);
-      console.log(courseDir);
+      setCourseVideos(courseDir);
     }
 
     if (selectedCourse) {

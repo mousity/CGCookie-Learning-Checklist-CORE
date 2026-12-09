@@ -1,4 +1,4 @@
-import { exists, readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
+import { readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
 import type { DirEntry } from "@tauri-apps/plugin-fs";
 
 const basePath = 'CGCookie';
@@ -87,4 +87,5 @@ function getChapterNumbers(videoDetails: VideoDetails[]){
     return [...chapters].sort((a, b) => a - b)
 }
 
-export { grabBaseFolders, getCourseVideos}
+export { grabBaseFolders, getCourseVideos, getChapterNumbers, getChapterVideos}
+export type { VideoDetails }
