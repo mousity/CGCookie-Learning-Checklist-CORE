@@ -1,5 +1,7 @@
 import { readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
 import type { DirEntry } from "@tauri-apps/plugin-fs";
+import { documentDir, join } from "@tauri-apps/api/path";
+import { openPath } from "@tauri-apps/plugin-opener";
 
 const basePath = 'CGCookie';
 
@@ -87,5 +89,17 @@ function getChapterNumbers(videoDetails: VideoDetails[]){
     return [...chapters].sort((a, b) => a - b)
 }
 
-export { grabBaseFolders, getCourseVideos, getChapterNumbers, getChapterVideos}
+async function openVideo(videoPath: string) {
+    const documents = await documentDir();
+    const fullPath = await join(documents, videoPath);
+    await openPath(fullPath);
+}
+
+export {
+    grabBaseFolders,
+    getCourseVideos,
+    getChapterNumbers,
+    getChapterVideos,
+    openVideo
+};
 export type { VideoDetails }

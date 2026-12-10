@@ -58,6 +58,17 @@ li {
   border: 1px solid white;
 }
 
+.lesson {
+    cursor: pointer;
+    padding: 8px;
+    transition: background-color 0.2s;
+}
+
+.lesson:hover {
+    background-color: #383838;
+    border-radius: 5px;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color: #f6f6f6;

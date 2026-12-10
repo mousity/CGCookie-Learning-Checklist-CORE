@@ -3,7 +3,9 @@ import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 import { exists, readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
 import type { DirEntry } from "@tauri-apps/plugin-fs";
-import { grabBaseFolders, getCourseVideos, VideoDetails, getChapterNumbers, getChapterVideos } from "./services/filesystem.ts";
+import { documentDir, join } from "@tauri-apps/api/path";
+import { openPath } from "@tauri-apps/plugin-opener";
+import { grabBaseFolders, openVideo, getCourseVideos, VideoDetails, getChapterNumbers, getChapterVideos } from "./services/filesystem.ts";
 
 function App() {
   // const [greetMsg, setGreetMsg] = useState("");
@@ -17,7 +19,18 @@ function App() {
   const [selectedCourse, setSelectedCourse] = useState("");
   const [courseVideos, setCourseVideos] = useState<VideoDetails[]>([])
   const [selectedChapter, setSelectedChapter] = useState<number>()
+  const [completedVideos, setCompletedVideos] = useState<string[]>([]);
 
+
+  function toggleCompletion(videoPath: string) {
+  setCompletedVideos((previous) => {
+    if (previous.includes(videoPath)) {
+      return previous.filter((path) => path !== videoPath);
+    } else {
+      return [...previous, videoPath];
+    }
+  });
+}
   // First useEffect to mount initial directories
   useEffect(() => {
     async function loadDirectories() {
@@ -68,8 +81,18 @@ function App() {
               {selectedChapter === item && (
                 <ul>
                   {getChapterVideos(courseVideos, item).map((video) => (
-                    <li key={video.videoPath}>
-                      {video.chapter}.{video.lesson} — {video.title}
+                    <li key={video.videoPath} className="lesson">
+
+                      <input
+                        type="checkbox"
+                        checked={completedVideos.includes(video.videoPath)}
+                        onChange={() => toggleCompletion(video.videoPath)}
+                      />
+
+                      <span onClick={() => openVideo(video.videoPath)}>
+                        {video.chapter}.{video.lesson} — {video.title}
+                      </span>
+
                     </li>
                   ))}
                 </ul>
@@ -84,5 +107,7 @@ function App() {
     </main>
   );
 }
+
+
 
 export default App;

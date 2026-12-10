@@ -19,6 +19,12 @@
         { "path": "$DOCUMENT/CGCookie" },
         { "path": "$DOCUMENT/CGCookie/**/*" }
       ]
+    },
+    {
+      "identifier": "opener:allow-open-path",
+      "allow": [
+        { "path": "$DOCUMENT/CGCookie/**/*" }
+      ]
     }
   ]
 }
