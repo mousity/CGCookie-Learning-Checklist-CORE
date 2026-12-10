@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, use } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 import { exists, readDir, BaseDirectory } from '@tauri-apps/plugin-fs';
@@ -16,6 +16,7 @@ function App() {
   const [directory, setDirectory] = useState<DirEntry[]>([])
   const [selectedCourse, setSelectedCourse] = useState("");
   const [courseVideos, setCourseVideos] = useState<VideoDetails[]>([])
+  const [selectedChapter, setSelectedChapter] = useState<number>()
 
   // First useEffect to mount initial directories
   useEffect(() => {
@@ -59,9 +60,23 @@ function App() {
           {/* {selectedCourse && (
       <p>Selected course: <strong>{selectedCourse}</strong></p>
     )} */}
-          {
-            chapterNumbers.map((item) => (<div key={item} className="chapters">Chapter {item}</div>))
-          }
+        {
+          chapterNumbers.map((item) => (
+            <div key={item}>
+              <div className="chapters" onClick={() => 
+              setSelectedChapter(selectedChapter === item ? undefined : item)}>Chapter {item}</div>
+              {selectedChapter === item && (
+                <ul>
+                  {getChapterVideos(courseVideos, item).map((video) => (
+                    <li key={video.videoPath}>
+                      {video.chapter}.{video.lesson} — {video.title}
+                    </li>
+                  ))}
+                </ul>
+                )}
+            </div>
+          ))
+        }
           </section>
 
           

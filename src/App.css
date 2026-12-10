@@ -53,6 +53,11 @@ li {
   border: 1px solid red;
 }
 
+.chapters{
+  background-color: #202020;
+  border: 1px solid white;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     color: #f6f6f6;
