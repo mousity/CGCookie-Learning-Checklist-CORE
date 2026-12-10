@@ -39,7 +39,7 @@ function App() {
     }
   }, [selectedCourse]);
 
-
+  const chapterNumbers = getChapterNumbers(courseVideos);
   return (
     <main className="container">
       <h1>CG-Cookie Course Tracker</h1>
@@ -56,9 +56,12 @@ function App() {
           {/* Renders only after a course is selected */}
 
           <section><h1>Lesson Details</h1>
-          {selectedCourse && (
+          {/* {selectedCourse && (
       <p>Selected course: <strong>{selectedCourse}</strong></p>
-    )}
+    )} */}
+          {
+            chapterNumbers.map((item) => (<div key={item} className="chapters">Chapter {item}</div>))
+          }
           </section>
 
           
